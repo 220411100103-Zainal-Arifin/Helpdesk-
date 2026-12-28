@@ -94,7 +94,7 @@
                     @forelse ($ticket->logs as $log)
                         <li class="text-sm">
                             <p class="font-bold">{{ \App\Enums\TicketStatus::from($log->to_status)->label() }}</p>
-                            <p class="text-slate-500">{{ $log->user->name }} · {{ $log->created_at->format('d/m H:i') }}</p>
+                            <p class="text-slate-500">{{ $log->user?->name ?? 'Sistem' }} · {{ $log->created_at->format('d/m H:i') }}</p>
                             @if ($log->note) <p class="break-words">{{ $log->note }}</p> @endif
                         </li>
                     @empty

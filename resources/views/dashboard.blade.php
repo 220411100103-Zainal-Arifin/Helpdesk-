@@ -1,5 +1,6 @@
 <x-layout>
     <h1 class="title mb-4">Dashboard</h1>
+    <a href="{{ route('reports.index') }}" class="btn mb-4">Laporan</a>
     <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
         @foreach (\App\Enums\TicketStatus::cases() as $status)
             <a href="{{ route('tickets.index', ['status' => $status->value]) }}" style="--i: {{ $loop->index }}" class="card rise block border-t-4 !border-t-indigo-500 transition active:scale-95">

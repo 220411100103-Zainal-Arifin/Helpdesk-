@@ -8,6 +8,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\PasswordController;
 use App\Http\Middleware\EnsureActive;
 use App\Http\Middleware\SecurityHeaders;
+use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(SecurityHeaders::class)->group(function () {
@@ -41,6 +42,8 @@ Route::middleware(SecurityHeaders::class)->group(function () {
             Route::resource('users', UserController::class)->only('index', 'store', 'update');
             Route::patch('/users/{user}/toggle', [UserController::class, 'toggle'])->name('users.toggle');
             Route::resource('categories', CategoryController::class)->only('index', 'store', 'destroy');
+            Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+            Route::get('/reports/csv', [ReportController::class, 'csv'])->name('reports.csv');
         });
 
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
