@@ -22,6 +22,28 @@
                 <button class="btn">Simpan</button>
             </form>
 
+            @if ($asset->ip_address)
+                @php
+                    $report = $asset->uptimeReport();
+                @endphp
+                <div class="card">
+                    <h2 class="font-bold">Uptime</h2>
+                    <p class="text-3xl font-bold text-indigo-900">{{ $report['uptime'] }}%</p>
+                    <p class="mb-3 text-xs text-slate-500">Sejak {{ $report['since']->format('d/m/Y H:i') }}</p>
+                    <div class="mb-3 h-3 overflow-hidden rounded-full bg-red-400">
+                        <div class="grow-bar h-3 bg-emerald-500" style="width: {{ $report['uptime'] }}%"></div>
+                    </div>
+                    @forelse ($report['outages']->take(10) as $outage)
+                        <p class="border-b border-slate-100 py-1 text-sm">
+                            Mati {{ $outage->started_at->format('d/m H:i') }} - {{ $outage->ended_at?->format('d/m H:i') ?? 'sekarang' }}
+                            <span class="text-slate-500">({{ $outage->started_at->diffForHumans($outage->ended_at ?? now(), true) }})</span>
+                        </p>
+                    @empty
+                        <p class="text-sm text-slate-500">Belum pernah mati.</p>
+                    @endforelse
+                </div>
+            @endif
+
             <div class="card">
                 <h2 class="mb-3 font-bold">Riwayat kerusakan</h2>
                 @forelse ($tickets as $ticket)

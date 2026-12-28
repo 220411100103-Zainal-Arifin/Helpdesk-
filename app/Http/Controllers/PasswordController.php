@@ -18,8 +18,8 @@ class PasswordController extends Controller
             'password' => ['required', 'confirmed', 'different:current_password', Password::min(8)->letters()->numbers()],
         ]);
 
-        // sesi di perangkat lain otomatis keluar (middleware auth.session)
         $request->user()->forceFill(['password' => $data['password']])->save();
+        $request->user()->tokens()->delete(); // baris baru
         $request->session()->regenerate();
 
         return back()->with('success', 'Password diperbarui.');

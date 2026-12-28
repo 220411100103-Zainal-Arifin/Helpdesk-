@@ -55,6 +55,7 @@ class UserController extends Controller
 
         if (! $user->is_active) {
             $user->releaseTickets();
+            $user->tokens()->delete(); // baris baru
         }
 
         return back()->with('success', $user->is_active ? 'Akun diaktifkan.' : 'Akun dinonaktifkan.');

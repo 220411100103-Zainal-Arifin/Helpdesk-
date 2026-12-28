@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use App\Services\TicketCreator;
 
 class TicketController extends Controller
 {
@@ -62,49 +63,16 @@ class TicketController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(Request $request, TicketCreator $creator)
     {
         Gate::authorize('create', Ticket::class);
 
-        $data = $request->validate([
-            'category_id' => 'required|exists:categories,id',
-            'asset_id' => 'nullable|exists:assets,id',
-            'title' => 'required|string|max:150',
-            'location' => 'required|string|max:100',
-            'description' => 'required|string|max:2000',
-            'impact' => 'required|integer|between:1,3',
-            'urgency' => 'required|integer|between:1,3',
+        $data = $request->validate(TicketCreator::RULES + [
             'attachments' => 'nullable|array|max:5',
             'attachments.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048|dimensions:max_width=8000,max_height=8000',
         ]);
 
-        $score = $data['impact'] + $data['urgency'];
-        [$priority, $hours] = match (true) {
-            $score >= 5 => ['high', 4],
-            $score >= 4 => ['medium', 24],
-            default => ['low', 72],
-        };
-
-        $ticket = DB::transaction(function () use ($request, $data, $priority, $hours) {
-            $ticket = new Ticket($data);
-            $ticket->reporter_id = $request->user()->id;
-            $ticket->priority = $priority;
-            $ticket->due_at = now()->addHours($hours);
-            $ticket->save();
-
-            foreach ($request->file('attachments', []) as $file) {
-                $ticket->attachments()->create([
-                    'path' => $file->store('attachments', 'local'),
-                    'original_name' => $file->getClientOriginalName(),
-                ]);
-            }
-
-            return $ticket;
-        });
-
-        // dikirim setelah halaman tampil agar pengguna tidak menunggu
-        $message = "Tiket baru #{$ticket->id} ({$ticket->priority}): {$ticket->title} - {$ticket->location}";
-        dispatch(fn () => app(Telegram::class)->send($message))->afterResponse();
+        $ticket = $creator->create($request->user(), $data, $request->file('attachments', []));
 
         return redirect()->route('tickets.show', $ticket)->with('success', 'Tiket berhasil dibuat.');
     }
