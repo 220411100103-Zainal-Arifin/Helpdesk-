@@ -2,10 +2,10 @@
 namespace App\Http\Controllers;
 
 use App\Enums\Role;
-use App\Models\Ticket;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
 
 class UserController extends Controller
 {
@@ -19,7 +19,7 @@ class UserController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:100',
             'email' => 'required|email|unique:users',
-            'password' => 'required|string|min:8',
+            'password' => ['required', Password::min(8)->letters()->numbers()],
             'role' => ['required', Rule::enum(Role::class)],
         ]);
 
@@ -39,13 +39,24 @@ class UserController extends Controller
         $user->role = $data['role'];
         $user->save();
 
-        // lepaskan tiket yang masih terbuka jika tidak lagi menjadi teknisi
         if ($user->role !== Role::Technician) {
-            Ticket::where('technician_id', $user->id)
-                ->whereNotIn('status', ['closed', 'cancelled'])
-                ->update(['technician_id' => null, 'assigned_at' => null]);
+            $user->releaseTickets();
         }
 
         return back()->with('success', 'Peran diperbarui.');
+    }
+
+    public function toggle(Request $request, User $user)
+    {
+        abort_if($user->is($request->user()), 403, 'Tidak bisa menonaktifkan akun sendiri.');
+
+        $user->is_active = ! $user->is_active;
+        $user->save();
+
+        if (! $user->is_active) {
+            $user->releaseTickets();
+        }
+
+        return back()->with('success', $user->is_active ? 'Akun diaktifkan.' : 'Akun dinonaktifkan.');
     }
 }

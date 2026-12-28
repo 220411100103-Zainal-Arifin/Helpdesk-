@@ -3,10 +3,12 @@ namespace App\Http\Controllers;
 
 use App\Enums\Role;
 use App\Enums\TicketStatus;
+use App\Models\Asset;
 use App\Models\Category;
 use App\Models\Ticket;
 use App\Models\TicketAttachment;
 use App\Models\User;
+use App\Services\Telegram;
 use App\Services\TicketWorkflow;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -19,6 +21,12 @@ class TicketController extends Controller
     public function index(Request $request)
     {
         $user = $request->user();
+
+        $request->validate([
+            'q' => 'nullable|string|max:100',
+            'status' => ['nullable', Rule::enum(TicketStatus::class)],
+            'priority' => 'nullable|in:high,medium,low',
+        ]);
 
         // tiket yang boleh dilihat user ini
         $visible = Ticket::query()->visibleTo($user);
@@ -42,11 +50,16 @@ class TicketController extends Controller
         return view('tickets.index', compact('tickets', 'counts'));
     }
 
-    public function create()
+    public function create(Request $request)
     {
         Gate::authorize('create', Ticket::class);
 
-        return view('tickets.create', ['categories' => Category::orderBy('name')->get()]);
+        return view('tickets.create', [
+            'categories' => Category::orderBy('name')->get(),
+            'assets' => Asset::orderBy('name')->get(),
+            // terisi jika halaman dibuka dari QR code
+            'selected' => Asset::where('code', $request->string('asset')->toString())->first(),
+        ]);
     }
 
     public function store(Request $request)
@@ -55,13 +68,14 @@ class TicketController extends Controller
 
         $data = $request->validate([
             'category_id' => 'required|exists:categories,id',
+            'asset_id' => 'nullable|exists:assets,id',
             'title' => 'required|string|max:150',
             'location' => 'required|string|max:100',
             'description' => 'required|string|max:2000',
             'impact' => 'required|integer|between:1,3',
             'urgency' => 'required|integer|between:1,3',
             'attachments' => 'nullable|array|max:5',
-            'attachments.*' => 'image|max:2048',
+            'attachments.*' => 'image|mimes:jpg,jpeg,png,webp|max:2048|dimensions:max_width=8000,max_height=8000',
         ]);
 
         $score = $data['impact'] + $data['urgency'];
@@ -88,6 +102,10 @@ class TicketController extends Controller
             return $ticket;
         });
 
+        // dikirim setelah halaman tampil agar pengguna tidak menunggu
+        $message = "Tiket baru #{$ticket->id} ({$ticket->priority}): {$ticket->title} - {$ticket->location}";
+        dispatch(fn () => app(Telegram::class)->send($message))->afterResponse();
+
         return redirect()->route('tickets.show', $ticket)->with('success', 'Tiket berhasil dibuat.');
     }
 
@@ -95,9 +113,9 @@ class TicketController extends Controller
     {
         Gate::authorize('view', $ticket);
 
-        $ticket->load('category', 'reporter', 'technician', 'attachments', 'logs.user');
+        $ticket->load('category', 'reporter', 'technician', 'attachments', 'logs.user', 'comments.user', 'asset');
 
-        $technicians = User::where('role', Role::Technician)->orderBy('name')->get();
+        $technicians = User::where('role', Role::Technician)->where('is_active', true)->orderBy('name')->get();
 
         return view('tickets.show', compact('ticket', 'technicians'));
     }
@@ -121,7 +139,7 @@ class TicketController extends Controller
         Gate::authorize('assign', $ticket);
 
         $data = $request->validate([
-            'technician_id' => ['required', Rule::exists('users', 'id')->where('role', Role::Technician->value)],
+            'technician_id' => ['required', Rule::exists('users', 'id')->where('role', Role::Technician->value)->where('is_active', true)],
         ]);
 
         $ticket->technician_id = $data['technician_id'];
@@ -136,6 +154,17 @@ class TicketController extends Controller
         ]);
 
         return back()->with('success', 'Teknisi ditugaskan.');
+    }
+
+    public function comment(Request $request, Ticket $ticket)
+    {
+        Gate::authorize('comment', $ticket);
+
+        $data = $request->validate(['body' => 'required|string|max:1000']);
+
+        $ticket->comments()->create($data + ['user_id' => $request->user()->id]);
+
+        return back()->with('success', 'Komentar terkirim.');
     }
 
     public function attachment(Ticket $ticket, TicketAttachment $attachment)

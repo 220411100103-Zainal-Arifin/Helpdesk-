@@ -13,12 +13,16 @@
             ['tickets.index', 'Tiket', ['tickets.index', 'tickets.show'], 'ticket'],
             ['tickets.create', 'Buat', ['tickets.create'], 'plus'],
         ];
+        if (auth()->user()->isStaff()) {
+            $items[] = ['assets.index', 'Aset', ['assets.*'], 'box'];
+        }
         if (auth()->user()->isAdmin()) {
             $items[] = ['dashboard', 'Dashboard', ['dashboard'], 'chart'];
             $items[] = ['users.index', 'Pengguna', ['users.*'], 'users'];
             $items[] = ['categories.index', 'Kategori', ['categories.*'], 'tag'];
         }
         $icons = [
+            'box' => '<path d="m12 3 9 5v8l-9 5-9-5V8ZM3 8l9 5 9-5M12 13v8"/>',
             'ticket' => '<path d="M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4Z"/>',
             'plus' => '<path d="M12 5v14M5 12h14"/>',
             'chart' => '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
@@ -27,7 +31,7 @@
         ];
     @endphp
 
-    <header class="sticky top-0 z-20 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 text-white shadow-lg">
+    <header class="print:hidden sticky top-0 z-20 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 text-white shadow-lg">
         <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
             <a href="{{ route('tickets.index') }}" class="flex shrink-0 items-center gap-2 font-bold transition active:scale-95">
                 <span class="rounded-xl bg-white p-1.5"><img src="{{ asset('images/logo.png') }}" alt="" class="h-6 w-auto"></span>
@@ -41,7 +45,7 @@
             </nav>
 
             <div class="ml-auto flex min-w-0 items-center gap-2">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-cyan-400 to-indigo-500 font-bold">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</span>
+                <a href="{{ route('password.edit') }}" title="Ganti password" aria-label="Ganti password" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-cyan-400 to-indigo-500 font-bold transition active:scale-75">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</a>
                 <span class="hidden min-w-0 text-xs leading-tight sm:block">
                     <b class="block truncate">{{ auth()->user()->name }}</b>
                     <span class="text-cyan-300">{{ ucfirst(auth()->user()->role->value) }}</span>
@@ -69,7 +73,7 @@
         {{ $slot }}
     </main>
 
-    <nav class="fixed inset-x-0 bottom-0 z-20 flex gap-1 border-t border-slate-200 bg-white/95 p-2 pb-[max(.5rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
+    <nav class="print:hidden fixed inset-x-0 bottom-0 z-20 flex gap-1 border-t border-slate-200 bg-white/95 p-2 pb-[max(.5rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
         @foreach ($items as [$route, $label, $active, $icon])
             <a href="{{ route($route) }}" class="tab {{ request()->routeIs(...$active) ? 'tab-on' : '' }}">
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{!! $icons[$icon] !!}</svg>

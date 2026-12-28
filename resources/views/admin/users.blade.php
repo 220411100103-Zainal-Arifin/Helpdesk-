@@ -5,7 +5,7 @@
         @csrf
         <input name="name" value="{{ old('name') }}" placeholder="Nama" required class="input">
         <input type="email" name="email" value="{{ old('email') }}" placeholder="Email" required class="input">
-        <input type="password" name="password" placeholder="Password (min. 8)" required class="input">
+        <input type="password" name="password" placeholder="Password (8+, huruf & angka)" required class="input">
         <select name="role" class="input">
             @foreach (\App\Enums\Role::cases() as $role)
                 <option value="{{ $role->value }}">{{ ucfirst($role->value) }}</option>
@@ -18,7 +18,9 @@
         @foreach ($users as $user)
             <div class="card flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div class="min-w-0">
-                    <p class="font-bold">{{ $user->name }}</p>
+                    <p class="font-bold">{{ $user->name }}
+                        @unless ($user->is_active) <span class="rounded-full bg-red-100 px-2 py-0.5 text-xs text-red-700">Nonaktif</span> @endunless
+                    </p>
                     <p class="break-words text-sm text-slate-500">{{ $user->email }}</p>
                 </div>
                 @if ($user->is(auth()->user()))
@@ -33,6 +35,11 @@
                             @endforeach
                         </select>
                         <button class="btn">Simpan</button>
+                    </form>
+                    <form method="POST" action="{{ route('users.toggle', $user) }}">
+                        @csrf
+                        @method('PATCH')
+                        <button class="btn btn-light w-full">{{ $user->is_active ? 'Nonaktifkan' : 'Aktifkan' }}</button>
                     </form>
                 @endif
             </div>

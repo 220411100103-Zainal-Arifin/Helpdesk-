@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Ticket extends Model
 {
-    protected $fillable = ['category_id', 'title', 'description', 'location'];
+    protected $fillable = ['category_id', 'asset_id', 'title', 'description', 'location'];
     protected $attributes = ['status' => 'new'];
 
     protected function casts(): array
@@ -44,6 +44,11 @@ class Ticket extends Model
         return $this->belongsTo(User::class, 'technician_id');
     }
 
+    public function asset()
+    {
+        return $this->belongsTo(Asset::class);
+    }
+
     public function category()
     {
         return $this->belongsTo(Category::class);
@@ -52,6 +57,11 @@ class Ticket extends Model
     public function logs()
     {
         return $this->hasMany(TicketLog::class)->latest('id');
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(TicketComment::class)->oldest('id');
     }
 
     public function attachments()

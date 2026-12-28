@@ -17,7 +17,10 @@ class AttachmentTest extends TestCase
     {
         $this->withoutVite();
         Storage::fake('local');
+        /** @var User $owner */
         $owner = User::factory()->create();
+        /** @var User $other */
+        $other = User::factory()->create();
 
         $this->actingAs($owner)->post(route('tickets.store'), [
             'category_id' => Category::create(['name' => 'Hardware'])->id,
@@ -27,16 +30,24 @@ class AttachmentTest extends TestCase
             'impact' => 1,
             'urgency' => 1,
             'attachments' => [
-                UploadedFile::fake()->create('a.jpg', 100, 'image/jpeg'),
-                UploadedFile::fake()->create('b.jpg', 100, 'image/jpeg'),
+                $this->png('a.png'),
+                $this->png('b.png'),
             ],
-        ])->assertRedirect();
+        ])->assertSessionHasNoErrors()->assertRedirect();
 
         $ticket = Ticket::firstOrFail();
         $this->assertCount(2, $ticket->attachments);
 
-        $this->actingAs(User::factory()->create())
+        $this->actingAs($other)
             ->get(route('tickets.attachments.show', [$ticket, $ticket->attachments->first()]))
             ->assertForbidden();
+    }
+
+    private function png(string $name): UploadedFile
+    {
+        // PNG asli 1x1 piksel, tidak memerlukan ekstensi GD
+        return UploadedFile::fake()->createWithContent($name, base64_decode(
+            'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='
+        ));
     }
 }

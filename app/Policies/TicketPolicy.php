@@ -16,6 +16,12 @@ class TicketPolicy
         return $user->isAdmin() || $this->handles($user, $ticket) || $ticket->reporter_id === $user->id;
     }
 
+    public function comment(User $user, Ticket $ticket): bool
+    {
+        return $this->view($user, $ticket)
+            && ! in_array($ticket->status, [TicketStatus::Closed, TicketStatus::Cancelled]);
+    }
+
     public function assign(User $user, Ticket $ticket): bool
     {
         return $user->isAdmin()

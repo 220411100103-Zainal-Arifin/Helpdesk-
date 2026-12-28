@@ -12,7 +12,7 @@ class User extends Authenticatable
 
     protected $fillable = ['name', 'email', 'password'];
     protected $hidden = ['password', 'remember_token'];
-    protected $attributes = ['role' => 'reporter'];
+    protected $attributes = ['role' => 'reporter', 'is_active' => true];
 
     protected function casts(): array
     {
@@ -20,7 +20,16 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'role' => Role::class,
+            'is_active' => 'boolean',
         ];
+    }
+
+    // lepaskan tiket yang masih terbuka
+    public function releaseTickets(): void
+    {
+        Ticket::where('technician_id', $this->id)
+            ->whereNotIn('status', ['closed', 'cancelled'])
+            ->update(['technician_id' => null, 'assigned_at' => null]);
     }
 
     public function isStaff(): bool

@@ -2,6 +2,14 @@
     <h1 class="title mb-4">Buat Tiket</h1>
     <form method="POST" action="{{ route('tickets.store') }}" enctype="multipart/form-data" data-loading class="card mx-auto max-w-3xl space-y-4">
         @csrf
+        <label class="block"><span class="label">Aset (opsional)</span>
+            <select name="asset_id" class="input">
+                <option value="">Tidak terkait aset</option>
+                @foreach ($assets as $asset)
+                    <option value="{{ $asset->id }}" @selected(old('asset_id', $selected?->id) == $asset->id)>{{ $asset->name }} · {{ $asset->location }}</option>
+                @endforeach
+            </select>
+        </label>
         <label class="block"><span class="label">Judul</span>
             <input name="title" value="{{ old('title') }}" required maxlength="150" class="input">
         </label>
@@ -15,7 +23,7 @@
                 </select>
             </label>
             <label class="block"><span class="label">Lokasi</span>
-                <input name="location" value="{{ old('location') }}" required maxlength="100" class="input">
+                <input name="location" value="{{ old('location', $selected?->location) }}" required maxlength="100" class="input">
             </label>
             <label class="block"><span class="label">Dampak</span>
                 <select name="impact" class="input">

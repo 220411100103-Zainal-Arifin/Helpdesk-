@@ -37,6 +37,26 @@
                     </div>
                 </form>
             @endif
+            <div class="card">
+                <h2 class="mb-3 font-bold">Komentar</h2>
+                <div class="space-y-3">
+                    @forelse ($ticket->comments as $comment)
+                        <div class="rounded-xl p-3 {{ $comment->user_id === auth()->id() ? 'ml-6 bg-indigo-50' : 'mr-6 bg-slate-100' }}">
+                            <p class="text-xs font-bold text-slate-500">{{ $comment->user->name }} · {{ $comment->created_at->format('d/m H:i') }}</p>
+                            <p class="whitespace-pre-line break-words">{{ $comment->body }}</p>
+                        </div>
+                    @empty
+                        <p class="text-sm text-slate-500">Belum ada komentar.</p>
+                    @endforelse
+                </div>
+                @can('comment', $ticket)
+                    <form method="POST" action="{{ route('tickets.comments.store', $ticket) }}" data-loading class="mt-3 flex flex-col gap-2 sm:flex-row">
+                        @csrf
+                        <textarea name="body" rows="2" required maxlength="1000" placeholder="Tulis komentar" class="input"></textarea>
+                        <button type="submit" class="btn">Kirim</button>
+                    </form>
+                @endcan
+            </div>
         </div>
 
         <aside class="space-y-4">
@@ -44,6 +64,7 @@
                 @foreach ([
                     'Kategori' => $ticket->category->name,
                     'Lokasi' => $ticket->location,
+                    'Aset' => $ticket->asset?->name ?? '-',
                     'Pelapor' => $ticket->reporter->name,
                     'Teknisi' => $ticket->technician?->name ?? '-',
                     'Tenggat' => $ticket->due_at?->format('d/m/Y H:i') ?? '-',

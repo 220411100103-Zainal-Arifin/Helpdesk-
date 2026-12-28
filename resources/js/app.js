@@ -1,3 +1,5 @@
+import QRCode from 'qrcode';
+
 // angka dashboard menghitung naik
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll('[data-count]').forEach((el) => {
@@ -102,3 +104,9 @@ if (input) {
     ['dragover', 'drop'].forEach((type) => zone.addEventListener(type, (e) => e.preventDefault()));
     zone.addEventListener('drop', (e) => add(e.dataTransfer.files));
 }
+
+// QR code aset dan cetak label
+const qr = document.querySelector('[data-qr]');
+if (qr) QRCode.toCanvas(qr, qr.dataset.qr, { width: 220, margin: 1 });
+
+document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
