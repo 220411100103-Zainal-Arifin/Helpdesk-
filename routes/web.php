@@ -10,6 +10,7 @@ use App\Http\Middleware\EnsureActive;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\ClassifyController;
+use App\Http\Controllers\NotificationController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(SecurityHeaders::class)->group(function () {
@@ -49,6 +50,11 @@ Route::middleware(SecurityHeaders::class)->group(function () {
             Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
             Route::get('/reports/csv', [ReportController::class, 'csv'])->name('reports.csv');
         });
+
+        Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+        Route::get('/notifications/unread', [NotificationController::class, 'unread'])->name('notifications.unread');
+        Route::post('/notifications/read', [NotificationController::class, 'readAll'])->name('notifications.read');
+        Route::get('/notifications/{id}', [NotificationController::class, 'open'])->name('notifications.open');
 
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     });

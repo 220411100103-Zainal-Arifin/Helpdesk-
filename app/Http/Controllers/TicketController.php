@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use App\Services\TicketCreator;
+use App\Notifications\TicketNotification;
 
 class TicketController extends Controller
 {
@@ -114,13 +115,17 @@ class TicketController extends Controller
         $ticket->assigned_at = now();
         $ticket->save();
 
+        $technician = User::findOrFail($data['technician_id']);
+
         $ticket->logs()->create([
             'user_id' => $request->user()->id,
             'from_status' => $ticket->status->value,
             'to_status' => $ticket->status->value,
-            'note' => 'Ditugaskan ke '.User::find($data['technician_id'])->name,
+            'note' => 'Ditugaskan ke '.$technician->name,
         ]);
 
+        // baris baru: notifikasi ke teknisi yang dipilih
+        rescue(fn () => $technician->notify(new TicketNotification($ticket, "Anda ditugaskan ke tiket #{$ticket->id}: {$ticket->title}")));
         return back()->with('success', 'Teknisi ditugaskan.');
     }
 

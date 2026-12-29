@@ -45,6 +45,16 @@
             </nav>
 
             <div class="ml-auto flex min-w-0 items-center gap-2">
+                @if (auth()->user()->isStaff())
+                    @php
+                        $unread = auth()->user()->unreadNotifications()->count();
+                    @endphp
+                    <a href="{{ route('notifications.index') }}" data-poll="{{ route('notifications.unread') }}" data-user="{{ auth()->id() }}" aria-label="Notifikasi" class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 transition active:scale-75">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M10 21h4"/></svg>
+                        <span data-badge class="absolute -right-1 -top-1 rounded-full bg-red-500 px-1.5 text-[10px] font-bold {{ $unread ? '' : 'hidden' }}">{{ $unread }}</span>
+                    </a>
+                    <div data-panel class="pop fixed z-50 hidden w-[calc(100vw-1.5rem)] rounded-2xl bg-white text-slate-800 shadow-2xl ring-1 ring-slate-200 sm:w-96"></div>
+                @endif
                 <a href="{{ route('password.edit') }}" title="Ganti password" aria-label="Ganti password" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-cyan-400 to-indigo-500 font-bold transition active:scale-75">{{ strtoupper(substr(auth()->user()->name, 0, 1)) }}</a>
                 <span class="hidden min-w-0 text-xs leading-tight sm:block">
                     <b class="block truncate">{{ auth()->user()->name }}</b>

@@ -12,7 +12,7 @@
             <input type="search" name="q" value="{{ request('q') }}" data-search placeholder="Cari judul atau lokasi..." class="input !rounded-full !py-3 !pl-12 shadow-sm">
         </form>
 
-        <div class="grid grid-cols-4 gap-2 sm:flex sm:flex-wrap">
+        <div data-live="counts"  class="grid grid-cols-4 gap-2 sm:flex sm:flex-wrap">
             <a href="{{ request()->fullUrlWithQuery(['status' => null, 'page' => null]) }}" class="chip {{ request('status') ? 'chip-off' : 'chip-on' }}">Semua <span class="opacity-60">{{ $counts->sum() }}</span></a>
             @foreach (\App\Enums\TicketStatus::cases() as $status)
                 <a href="{{ request()->fullUrlWithQuery(['status' => $status->value, 'page' => null]) }}" class="chip {{ request('status') === $status->value ? 'chip-on' : 'chip-off' }}">{{ $status->label() }} <span class="opacity-60">{{ $counts[$status->value] ?? 0 }}</span></a>
@@ -29,7 +29,7 @@
         </div>
     </div>
 
-    <div class="grid gap-3 md:grid-cols-2">
+    <div data-live="list" class="grid gap-3 md:grid-cols-2">
         @forelse ($tickets as $ticket)
             <a href="{{ route('tickets.show', $ticket) }}" style="--i: {{ $loop->index }}" class="card rise relative block overflow-hidden !pl-6 transition active:scale-[.97]">
                 <span class="absolute inset-y-0 left-0 w-1.5 {{ ['high' => 'bg-red-500', 'medium' => 'bg-orange-400'][$ticket->priority] ?? 'bg-emerald-500' }}"></span>

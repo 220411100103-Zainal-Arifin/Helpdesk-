@@ -3,7 +3,10 @@ namespace App\Models;
 
 use App\Enums\Role;
 use App\Enums\TicketStatus;
+use App\Notifications\TicketNotification;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\DB;
 
 class Ticket extends Model
 {
@@ -73,5 +76,20 @@ class Ticket extends Model
     {
         return in_array($this->status, [TicketStatus::New, TicketStatus::InProgress])
             && $this->due_at?->isPast();
+    }
+
+    protected static function booted(): void
+    {
+        static::created(function (Ticket $ticket) {
+            $technicians = User::where('role', Role::Technician)
+                ->where('is_active', true)
+                ->whereKeyNot($ticket->reporter_id)
+                ->get();
+            
+            // Reverb mati tidak boleh menggagalkan pembuatan tiket
+            DB::afterCommit(fn () => $technicians->each(
+                fn (User $user) => rescue(fn () => $user->notify(new TicketNotification($ticket, "Tiket baru #{$ticket->id}: {$ticket->title}")))
+            ));
+        });
     }
 }
