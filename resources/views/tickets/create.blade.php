@@ -16,11 +16,12 @@
 
         <div class="grid gap-4 sm:grid-cols-2">
             <label class="block"><span class="label">Kategori</span>
-                <select name="category_id" class="input">
+                <select name="category_id" data-classify="{{ route('tickets.classify') }}" class="input">
                     @foreach ($categories as $category)
                         <option value="{{ $category->id }}" @selected(old('category_id') == $category->id)>{{ $category->name }}</option>
                     @endforeach
                 </select>
+                <span data-suggestion class="mt-1 block text-xs font-bold text-indigo-600"></span>
             </label>
             <label class="block"><span class="label">Lokasi</span>
                 <input name="location" value="{{ old('location', $selected?->location) }}" required maxlength="100" class="input">

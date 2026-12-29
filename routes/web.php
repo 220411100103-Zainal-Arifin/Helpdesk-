@@ -9,6 +9,7 @@ use App\Http\Controllers\PasswordController;
 use App\Http\Middleware\EnsureActive;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ClassifyController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(SecurityHeaders::class)->group(function () {
@@ -25,6 +26,9 @@ Route::middleware(SecurityHeaders::class)->group(function () {
         Route::post('/tickets', [TicketController::class, 'store'])->middleware('throttle:10,1,ticket')->name('tickets.store');
         Route::post('/tickets/{ticket}/comments', [TicketController::class, 'comment'])
             ->middleware('throttle:20,1,comment')->name('tickets.comments.store');
+
+        Route::post('/tickets/classify', ClassifyController::class)
+            ->middleware('throttle:30,1,classify')->name('tickets.classify');
 
         Route::get('/password', [PasswordController::class, 'edit'])->name('password.edit');
         Route::put('/password', [PasswordController::class, 'update'])->middleware('throttle:5,1,password')->name('password.update');

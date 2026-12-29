@@ -110,3 +110,39 @@ const qr = document.querySelector('[data-qr]');
 if (qr) QRCode.toCanvas(qr, qr.dataset.qr, { width: 220, margin: 1 });
 
 document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+
+// saran kategori otomatis
+const category = document.querySelector('[data-classify]');
+
+if (category) {
+    const form = category.form;
+    const hint = document.querySelector('[data-suggestion]');
+    let timer;
+    let chosen = false; // pilihan manual tidak boleh ditimpa
+
+    category.addEventListener('change', () => { chosen = true; hint.textContent = ''; });
+
+    const ask = async () => {
+        const text = `${form.elements.title.value} ${form.elements.description.value}`.trim();
+        if (chosen || text.length < 8) return;
+
+        const response = await fetch(category.dataset.classify, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json', 'X-CSRF-TOKEN': form.elements._token.value },
+            body: JSON.stringify({ text }),
+        });
+        if (!response.ok || chosen) return;
+
+        const { suggestion } = await response.json();
+        const option = suggestion && [...category.options].find((o) => o.textContent.trim() === suggestion.category);
+        if (option) category.value = option.value;
+        hint.textContent = option ? `Disarankan otomatis: ${suggestion.category}` : '';
+    };
+
+    [form.elements.title, form.elements.description].forEach((field) => {
+        field.addEventListener('input', () => {
+            clearTimeout(timer);
+            timer = setTimeout(ask, 700);
+        });
+    });
+}

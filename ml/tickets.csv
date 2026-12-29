@@ -1,0 +1,151 @@
+text,category
+komputer tidak mau menyala,Hardware
+pc kasir mati total,Hardware
+monitor tidak tampil apa apa,Hardware
+layar laptop bergaris,Hardware
+keyboard tidak berfungsi,Hardware
+mouse tidak bergerak,Hardware
+printer struk tidak mau cetak,Hardware
+printer macet kertas nyangkut,Hardware
+hasil cetak printer buram,Hardware
+kipas cpu berisik sekali,Hardware
+komputer cepat panas lalu mati sendiri,Hardware
+harddisk bunyi klik klik,Hardware
+ups bunyi terus menerus,Hardware
+baterai laptop cepat habis,Hardware
+charger laptop tidak mengisi,Hardware
+speaker tidak keluar suara,Hardware
+port usb tidak terbaca,Hardware
+barcode scanner tidak bisa scan,Hardware
+laci kasir tidak mau terbuka,Hardware
+layar sentuh loket tidak merespon,Hardware
+proyektor tidak menyala,Hardware
+tinta printer habis,Hardware
+pc restart sendiri dan keluar asap,Hardware
+power supply terbakar,Hardware
+tombol power rusak,Hardware
+mesin edc layarnya gelap,Hardware
+kabel monitor longgar,Hardware
+ram komputer bermasalah bunyi beep,Hardware
+mouse klik ganda sendiri,Hardware
+printer thermal hasilnya kosong,Hardware
+aplikasi kasir tidak bisa dibuka,Software
+aplikasi error saat simpan transaksi,Software
+program tiket force close,Software
+excel tidak bisa dibuka,Software
+word sering not responding,Software
+windows gagal update,Software
+muncul blue screen setelah instal aplikasi,Software
+minta aktivasi office,Software
+antivirus kedaluwarsa,Software
+browser lambat dan banyak iklan,Software
+file pdf tidak bisa dibuka,Software
+aplikasi absensi error,Software
+minta install software desain,Software
+sistem tiket menampilkan data salah,Software
+laporan penjualan tidak muncul di aplikasi,Software
+driver belum terpasang,Software
+windows minta aktivasi,Software
+jam sistem aplikasi tidak sesuai,Software
+database aplikasi tidak bisa terkoneksi,Software
+aplikasi hang saat cetak laporan,Software
+ada virus di komputer file hilang jadi shortcut,Software
+perlu update versi aplikasi kasir,Software
+pop up error dll missing,Software
+zoom tidak bisa diinstal,Software
+aplikasi inventaris lambat sekali,Software
+tampilan aplikasi berantakan setelah update,Software
+tidak bisa export data ke excel,Software
+sistem operasi loading lama saat masuk,Software
+aplikasi antrean tidak menampilkan nomor,Software
+harga di aplikasi kasir tidak berubah,Software
+internet mati,Jaringan
+wifi tidak bisa connect,Jaringan
+koneksi internet sangat lambat,Jaringan
+wifi lobi hilang,Jaringan
+access point mati,Jaringan
+kabel lan putus,Jaringan
+tidak dapat ip address,Jaringan
+printer jaringan tidak terdeteksi di network,Jaringan
+server tidak bisa diping,Jaringan
+sinyal wifi lemah di kantor,Jaringan
+switch jaringan lampunya mati,Jaringan
+rj45 rusak,Jaringan
+internet putus nyambung,Jaringan
+tidak bisa akses folder sharing,Jaringan
+router harus sering direstart,Jaringan
+network cable unplugged,Jaringan
+koneksi loket ke server terputus,Jaringan
+limited access wifi,Jaringan
+ip conflict,Jaringan
+dns error website tidak bisa dibuka,Jaringan
+hotspot pengunjung tidak muncul,Jaringan
+ping ke server timeout,Jaringan
+jaringan kasir offline,Jaringan
+bandwidth habis semua lemot,Jaringan
+vpn tidak tersambung,Jaringan
+port switch tidak aktif,Jaringan
+kabel jaringan digigit tikus,Jaringan
+ssid tidak muncul,Jaringan
+mikrotik bermasalah,Jaringan
+tidak ada koneksi di ruang admin,Jaringan
+lupa password,Akun/Akses
+tidak bisa login,Akun/Akses
+akun terkunci,Akun/Akses
+minta reset password email,Akun/Akses
+buatkan akun karyawan baru,Akun/Akses
+hak akses menu tidak muncul,Akun/Akses
+user kasir salah password terus,Akun/Akses
+minta akses folder keuangan,Akun/Akses
+email kantor tidak bisa masuk,Akun/Akses
+ganti nama pada akun,Akun/Akses
+nonaktifkan akun karyawan resign,Akun/Akses
+kode otp tidak masuk,Akun/Akses
+password kadaluarsa,Akun/Akses
+login ditolak akun tidak ditemukan,Akun/Akses
+minta izin akses aplikasi laporan,Akun/Akses
+pindah divisi perlu ubah role,Akun/Akses
+akun windows terblokir,Akun/Akses
+pin absensi lupa,Akun/Akses
+tambah user untuk magang,Akun/Akses
+tidak punya akses ke sistem,Akun/Akses
+sesi login selalu keluar sendiri karena akun dipakai orang lain,Akun/Akses
+minta password wifi karyawan,Akun/Akses
+akun google kantor diretas,Akun/Akses
+daftarkan sidik jari baru,Akun/Akses
+akses ditolak saat membuka menu admin,Akun/Akses
+username salah,Akun/Akses
+buka blokir akun saya,Akun/Akses
+minta email baru,Akun/Akses
+reset pin kasir,Akun/Akses
+akun tidak aktif,Akun/Akses
+cctv mati,CCTV
+kamera parkir tidak tampil,CCTV
+rekaman cctv hilang,CCTV
+gambar kamera buram,CCTV
+dvr tidak menyala,CCTV
+nvr bunyi terus,CCTV
+kamera loket gelap,CCTV
+minta rekaman kejadian kemarin,CCTV
+tampilan cctv no signal,CCTV
+kamera bergeser arahnya,CCTV
+lensa kamera berembun,CCTV
+harddisk dvr penuh,CCTV
+monitor cctv blank,CCTV
+tidak bisa lihat cctv dari hp,CCTV
+waktu di rekaman cctv salah,CCTV
+kamera wahana offline,CCTV
+infrared kamera tidak nyala malam hari,CCTV
+playback rekaman tidak bisa,CCTV
+kabel kamera putus,CCTV
+tambah kamera di gudang,CCTV
+kamera pintu masuk goyang,CCTV
+video cctv patah patah,CCTV
+adaptor kamera rusak,CCTV
+kamera tertutup dahan pohon,CCTV
+layar pos satpam tidak menampilkan kamera,CCTV
+rekaman tidak tersimpan,CCTV
+channel tiga cctv hitam,CCTV
+kamera area kolam mati,CCTV
+password dvr tidak diketahui,CCTV
+gambar cctv berbayang,CCTV
