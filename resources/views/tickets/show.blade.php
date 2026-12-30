@@ -88,6 +88,26 @@
                 </form>
             @endcan
 
+            @can('archive', $ticket)
+                <form method="POST" action="{{ route('tickets.archive', $ticket) }}" class="card">
+                    @csrf @method('PATCH')
+                    <button class="btn btn-light w-full">Arsipkan</button>
+                </form>
+            @endcan
+
+            @can('restore', $ticket)
+                <div class="card space-y-2">
+                    <form method="POST" action="{{ route('tickets.restore', $ticket) }}">
+                        @csrf @method('PATCH')
+                        <button class="btn btn-light w-full">Pulihkan</button>
+                    </form>
+                    <form method="POST" action="{{ route('tickets.destroy', $ticket) }}" data-confirm="Hapus permanen tiket ini? Tindakan ini tidak bisa dibatalkan.">
+                        @csrf @method('DELETE')
+                        <button class="btn w-full !bg-none !bg-red-600">Hapus permanen</button>
+                    </form>
+                </div>
+            @endcan
+
             <div class="card">
                 <h2 class="mb-3 font-bold">Riwayat</h2>
                 <ol class="space-y-4 border-l-2 border-blue-200 pl-4">

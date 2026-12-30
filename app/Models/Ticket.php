@@ -22,6 +22,7 @@ class Ticket extends Model
             'resolved_at' => 'datetime',
             'closed_at' => 'datetime',
             'waiting_since' => 'datetime',
+            'archived_at' => 'datetime',
         ];
     }
 

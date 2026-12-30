@@ -49,4 +49,21 @@ class TicketPolicy
         return $user->role === Role::Technician
             && ($ticket->technician_id === null || $ticket->technician_id === $user->id);
     }
+
+    public function archive(User $user, Ticket $ticket): bool
+    {
+        return $user->isAdmin()
+            && $ticket->archived_at === null
+            && in_array($ticket->status, [TicketStatus::Closed, TicketStatus::Cancelled]);
+    }
+
+    public function restore(User $user, Ticket $ticket): bool
+    {
+        return $user->isAdmin() && $ticket->archived_at !== null;
+    }
+
+    public function delete(User $user, Ticket $ticket): bool
+    {
+        return $user->isAdmin() && $ticket->archived_at !== null;
+    }
 }

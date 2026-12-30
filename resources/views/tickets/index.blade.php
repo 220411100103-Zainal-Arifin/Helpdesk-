@@ -1,11 +1,19 @@
 <x-layout>
-    <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <h1 class="title">{{ match (auth()->user()->role->value) { 'admin' => 'Semua Tiket', 'technician' => 'Antrean Saya', default => 'Tiket Saya' } }}</h1>
-        <a href="{{ route('tickets.create') }}" class="btn hidden md:inline-flex">+ Buat tiket</a>
+    <div class="mb-4 flex items-center justify-between gap-3">
+        <h1 class="title">
+            {{ request()->boolean('arsip') ? 'Arsip Tiket' : match (auth()->user()->role->value) { 'admin' => 'Semua Tiket', 'technician' => 'Antrean Saya', default => 'Tiket Saya' } }}
+        </h1>
+        <div class="flex shrink-0 gap-2">
+            <a href="{{ route('tickets.index', request()->boolean('arsip') ? [] : ['arsip' => 1]) }}" class="btn btn-light">
+                {{ request()->boolean('arsip') ? '← Tiket aktif' : 'Lihat arsip' }}
+            </a>
+            <a href="{{ route('tickets.create') }}" class="btn hidden md:inline-flex">+ Buat tiket</a>
+        </div>
     </div>
 
     <div class="mb-4 space-y-3">
         <form method="GET" class="relative">
+            <input type="hidden" name="arsip" value="{{ request('arsip') }}">
             <input type="hidden" name="status" value="{{ request('status') }}">
             <input type="hidden" name="priority" value="{{ request('priority') }}">
             <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>

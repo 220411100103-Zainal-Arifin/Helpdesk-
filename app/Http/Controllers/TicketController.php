@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Illuminate\Notifications\DatabaseNotification;
 use App\Services\TicketCreator;
 use App\Notifications\TicketNotification;
 
@@ -31,7 +32,10 @@ class TicketController extends Controller
         ]);
 
         // tiket yang boleh dilihat user ini
-        $visible = Ticket::query()->visibleTo($user);
+        $visible = Ticket::query()->visibleTo($user)
+            ->when($request->boolean('arsip'),
+                fn ($q) => $q->whereNotNull('archived_at'),
+                fn ($q) => $q->whereNull('archived_at'));
 
         $counts = (clone $visible)->toBase()
             ->selectRaw('status, count(*) as total')
@@ -145,5 +149,41 @@ class TicketController extends Controller
         Gate::authorize('view', $ticket);
 
         return response()->file(Storage::disk('local')->path($attachment->path));
+    }
+
+    public function archive(Ticket $ticket)
+    {
+        Gate::authorize('archive', $ticket);
+        $ticket->forceFill(['archived_at' => now()])->save();
+
+        return back()->with('success', 'Tiket diarsipkan.');
+    }
+
+    public function restore(Ticket $ticket)
+    {
+        Gate::authorize('restore', $ticket);
+        $ticket->forceFill(['archived_at' => null])->save();
+
+        return back()->with('success', 'Tiket dipulihkan.');
+    }
+
+    public function destroy(Ticket $ticket)
+    {
+        Gate::authorize('delete', $ticket);
+
+        $files = $ticket->attachments()->pluck('path')->all();
+
+        DB::transaction(function () use ($ticket) {
+            $ticket->comments()->delete();
+            $ticket->logs()->delete();
+            $ticket->attachments()->delete();
+            DatabaseNotification::where('data->ticket_id', $ticket->id)->delete();
+            $ticket->delete();
+        });
+
+        // file dihapus setelah database berhasil
+        Storage::disk('local')->delete($files);
+
+        return redirect()->route('tickets.index', ['arsip' => 1])->with('success', 'Tiket dihapus permanen.');
     }
 }

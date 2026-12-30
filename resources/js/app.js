@@ -316,10 +316,7 @@ if (bell) {
     setInterval(refresh, 60000); // cadangan jika WebSocket putus
 }
 
-/**
- * Echo exposes an expressive API for subscribing to channels and listening
- * for events that are broadcast by Laravel. Echo and event broadcasting
- * allow your team to quickly build robust real-time web applications.
- */
-
-import "./echo";
+document.addEventListener("submit", (event) => {
+    const message = event.target.dataset.confirm;
+    if (message && !confirm(message)) event.preventDefault();
+});

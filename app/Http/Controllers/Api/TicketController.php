@@ -17,6 +17,7 @@ class TicketController extends Controller
                 ->with('category', 'reporter', 'technician')
                 ->latest()
                 ->paginate(10)
+                ->whereNull('archived_at')
         );
     }
 

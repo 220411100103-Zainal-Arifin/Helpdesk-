@@ -39,6 +39,10 @@ Route::middleware(SecurityHeaders::class)->group(function () {
             ->name('tickets.attachments.show');
         Route::patch('/tickets/{ticket}/assign', [TicketController::class, 'assign'])->name('tickets.assign');
 
+        Route::patch('/tickets/{ticket}/archive', [TicketController::class, 'archive'])->name('tickets.archive');
+        Route::patch('/tickets/{ticket}/restore', [TicketController::class, 'restore'])->name('tickets.restore');
+        Route::delete('/tickets/{ticket}', [TicketController::class, 'destroy'])->name('tickets.destroy');
+
         Route::middleware('can:staff')->group(function () {
             Route::resource('assets', AssetController::class)->only('index', 'store', 'show', 'update');
         });
