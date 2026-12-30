@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" font-family="Helvetica, Arial, sans-serif">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#050a1f"/><stop offset=".55" stop-color="#1e1b4b"/><stop offset="1" stop-color="#0b1530"/></linearGradient>
+ <linearGradient id="ac" gradientUnits="userSpaceOnUse" x1="72" y1="0" x2="590" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset=".5" stop-color="#4f46e5"/><stop offset="1" stop-color="#d946ef"/></linearGradient>
+</defs>
+<style>
+ .float{animation:float 5s ease-in-out infinite}
+ .b{animation-delay:-1.7s}.c{animation-delay:-3.4s}
+ .line{stroke-dasharray:520;animation:draw 4s ease-in-out infinite}
+ .dot{animation:blink 1.6s ease-in-out infinite}
+ @keyframes float{50%{transform:translateY(-10px)}}
+ @keyframes draw{0%{stroke-dashoffset:520}45%,100%{stroke-dashoffset:0}}
+ @keyframes blink{50%{opacity:.25}}
+ @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="1200" height="300" rx="24" fill="url(#bg)"/>
+<text x="70" y="135" font-size="66" font-weight="700" fill="#fff">Helpdesk IT</text>
+<path class="line" d="M72 160 H590" stroke="url(#ac)" stroke-width="6" stroke-linecap="round" fill="none"/>
+<text x="72" y="205" font-size="23" fill="#c7d2fe">Tiket · Aset &amp; QR · Monitoring · Notifikasi Live</text>
+<g transform="translate(800 45)">
+ <g class="float"><rect width="300" height="58" rx="14" fill="#fff"/><circle class="dot" cx="30" cy="29" r="8" fill="#ef4444"/><text x="52" y="36" font-size="19" font-weight="700" fill="#0f172a">Jaringan lemot</text></g>
+ <g transform="translate(30 76)"><g class="float b"><rect width="300" height="58" rx="14" fill="#fff"/><circle class="dot" cx="30" cy="29" r="8" fill="#f97316"/><text x="52" y="36" font-size="19" font-weight="700" fill="#0f172a">NVR tidak menyimpan</text></g></g>
+ <g transform="translate(0 152)"><g class="float c"><rect width="300" height="58" rx="14" fill="#fff"/><circle class="dot" cx="30" cy="29" r="8" fill="#22c55e"/><text x="52" y="36" font-size="19" font-weight="700" fill="#0f172a">Akun terkunci</text></g></g>
+</g>
+</svg>
