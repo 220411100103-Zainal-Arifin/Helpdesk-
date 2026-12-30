@@ -29,7 +29,7 @@ Aplikasi web untuk mencatat, menugaskan, dan menyelesaikan kendala IT, dilengkap
 
 ## Tampilan
 
-| Antrean teknisi                              | Panel notifikasi                              |
+| Halaman Login                              | Halaman Dashboard                              |
 | -------------------------------------------- | --------------------------------------------- |
 | ![Antrean tiket](docs/screenshots/login.png) | ![Notifikasi](docs/screenshots/dashboard.png) |
 
